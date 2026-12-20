@@ -1,0 +1,23 @@
+{
+  "admin": {
+    "username": "admin",
+    "display_name": "System Administrator",
+    "role": "admin",
+    "password_hash": "98f5df23449b9f19a194107cbb3f54ae$30d5d0d16c1f4858313ff6dd472355013eecd78d72b6156d8541a4b646b300fa",
+    "created_at": "2026-12-06T16:20:08+00:00"
+  },
+  "reviewer": {
+    "username": "reviewer",
+    "display_name": "Officer Ayesha Khan",
+    "role": "reviewer",
+    "password_hash": "7824f77d43dce29167e55b14cffa3b70$0b2105540d6660203b1c4dfe098c2f5a3a9689bdcb9a6f5f5a55b0250d251d38",
+    "created_at": "2026-12-06T16:20:08+00:00"
+  },
+  "citizen": {
+    "username": "citizen",
+    "display_name": "Public Reporter",
+    "role": "public",
+    "password_hash": "321d94bb1b07c7ec0e8fc8fe4365bdf1$945aaa5479efea3eaca18f60109e737904a7bf52eabca3f65d3a7bc965931df0",
+    "created_at": "2026-12-06T16:20:08+00:00"
+  }
+}

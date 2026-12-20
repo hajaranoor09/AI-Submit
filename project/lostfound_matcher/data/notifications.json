@@ -1,0 +1,24 @@
+[
+  {
+    "id": "notif-seed-1",
+    "type": "match_found",
+    "title": "Potential Lead Detected (MP-0027)",
+    "message": "AI found a strong lead for missing child report MP-0027 in Bahria Town Phase 4. Requires authorized human verification.",
+    "query_id": "MP-0027",
+    "candidate_id": null,
+    "score": 0.84,
+    "read": false,
+    "time_utc": "2026-12-06T15:59:26+00:00"
+  },
+  {
+    "id": "notif-seed-2",
+    "type": "review_needed",
+    "title": "Lead Awaiting Authorized Verification",
+    "message": "Item report LI-0243 matched a candidate in nearby sector G-11. Please verify details and colour.",
+    "query_id": "LI-0243",
+    "candidate_id": null,
+    "score": 0.76,
+    "read": false,
+    "time_utc": "2026-12-06T15:59:26+00:00"
+  }
+]

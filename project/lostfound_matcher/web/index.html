@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeadQueue — AI Lost Person & Missing Item Report Matcher</title>
+  <meta name="description" content="AI-powered Lost Person & Missing Item Report Matcher. Generates ranked potential leads for authorized human verification only." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/app.css?v=6" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lq-theme") || "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="rail" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/><path d="M11 8v6"/><path d="M8 11h6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LeadQueue</strong>
+          <span data-i18n="brand_sub">AI Report Matcher</span>
+        </div>
+      </div>
+
+      <nav id="nav" class="rail-nav">
+        <a href="#/" data-route="/" data-roles="guest,public,reviewer,admin" id="nav-dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_dashboard">Dashboard</span>
+        </a>
+        <a href="#/submit" data-route="/submit" data-roles="public,reviewer,admin" id="nav-submit" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_submit">Submit Report</span>
+        </a>
+        <a href="#/my-reports" data-route="/my-reports" data-roles="public" id="nav-my-reports" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_my_reports">My Complaints</span>
+        </a>
+        <a href="#/matches" data-route="/matches" data-roles="reviewer,admin" id="nav-matches" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_matches">Find Matches</span>
+        </a>
+        <a href="#/reports" data-route="/reports" data-roles="reviewer,admin" id="nav-reports" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_reports">All Reports</span>
+        </a>
+        <a href="#/notifications" data-route="/notifications" data-roles="public,reviewer,admin" id="nav-notifications" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_notifications">Notifications</span>
+          <span class="nav-badge hidden" id="nav-notif-badge">0</span>
+        </a>
+        <a href="#/review" data-route="/review" data-roles="reviewer,admin" id="nav-review" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_review">Review Cases</span>
+        </a>
+        <a href="#/model" data-route="/model" data-roles="admin" id="nav-model" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M4 12c4 0 4-6 8-6s4 6 8 6"/><path d="M4 20h16"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_model">LR Model Lab</span>
+        </a>
+        <a href="#/areas" data-route="/areas" data-roles="reviewer,admin" id="nav-areas" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_areas">Area Search</span>
+        </a>
+        <a href="#/performance" data-route="/performance" data-roles="admin" id="nav-performance" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_performance">AI Performance</span>
+        </a>
+        <a href="#/settings" data-route="/settings" data-roles="admin" id="nav-settings" class="hidden">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="rail-safety-card">
+          <div class="rail-safety-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span data-i18n="safety_badge">Leads Only · Human Verified</span>
+          </div>
+          <p class="rail-footnote" data-i18n="safety_foot">No facial recognition or biometrics. Synthetic demonstration dataset.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="leads-badge" role="status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="topbar_badge">AI LEADS ONLY · NOT IDENTITY CONFIRMATION</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+            <button type="button" class="lang-btn" data-lang="roman_ur">Roman</button>
+          </div>
+
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark / light mode">
+            <span class="theme-track">
+              <span class="theme-thumb" id="theme-thumb">
+                <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              </span>
+            </span>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+
+          <a href="#/notifications" class="icon-btn" id="header-notif-btn" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="icon-badge hidden" id="header-notif-count">0</span>
+          </a>
+
+          <button type="button" class="user-pill" id="auth-pill">
+            <span class="user-avatar" id="user-avatar">G</span>
+            <span class="user-meta">
+              <strong id="user-name-label">Guest</strong>
+              <small id="user-role-label">Sign In</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div class="alert-banner" role="alert">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span data-i18n="safety_banner">AI-generated matches are strictly potential leads for authorized human verification — never confirmation of a missing person's identity. Contact details remain masked until approved by an authorized reviewer.</span>
+      </div>
+
+      <main id="view" class="view" role="main" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true"></div>
+
+  <script src="/static/js/i18n.js?v=6"></script>
+  <script src="/static/js/app.js?v=8"></script>
+</body>
+</html>

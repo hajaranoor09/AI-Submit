@@ -1,0 +1,419 @@
+{
+  "algorithm": "Logistic Regression",
+  "library": "scikit-learn LogisticRegression + StandardScaler",
+  "permitted_category": "Machine learning",
+  "trained_at": "2026-12-20T12:40:42+00:00",
+  "C": 1.0,
+  "neg_per_pos": 4,
+  "test_size": 0.3,
+  "seed": 42,
+  "default_threshold": 0.5,
+  "intercept": -5.0944,
+  "feature_names": [
+    "text_canon",
+    "text_char",
+    "entity_pairs",
+    "entity_colors",
+    "attr_sim",
+    "spatial_sim",
+    "temporal_sim",
+    "same_area",
+    "color_conflict",
+    "gender_conflict",
+    "age_gap_norm"
+  ],
+  "coefficients": [
+    {
+      "name": "temporal_sim",
+      "label": "Timeline Plausibility",
+      "desc": "Penalizes found-before-lost timestamps and very large gaps.",
+      "coef": 3.2492,
+      "odds_ratio": 25.7687,
+      "mean": 0.2334,
+      "scale": 0.3076
+    },
+    {
+      "name": "spatial_sim",
+      "label": "Location Proximity",
+      "desc": "Exponential decay over Haversine km distance between areas.",
+      "coef": 1.8327,
+      "odds_ratio": 6.251,
+      "mean": 0.4243,
+      "scale": 0.3607
+    },
+    {
+      "name": "same_area",
+      "label": "Exact Same Area",
+      "desc": "1 if both reports occurred in the exact same area/sector.",
+      "coef": -1.1854,
+      "odds_ratio": 0.3056,
+      "mean": 0.208,
+      "scale": 0.4059
+    },
+    {
+      "name": "entity_colors",
+      "label": "Colour Overlap (Jaccard)",
+      "desc": "Fraction of shared colours mentioned in both reports.",
+      "coef": 1.0754,
+      "odds_ratio": 2.9313,
+      "mean": 0.3006,
+      "scale": 0.4126
+    },
+    {
+      "name": "age_gap_norm",
+      "label": "Normalized Age Gap",
+      "desc": "Absolute age difference divided by 20 (capped at 1.0).",
+      "coef": -0.906,
+      "odds_ratio": 0.4041,
+      "mean": 0.175,
+      "scale": 0.3406
+    },
+    {
+      "name": "attr_sim",
+      "label": "Structured Attributes",
+      "desc": "Age & gender (persons) or category & brand (items).",
+      "coef": 0.8305,
+      "odds_ratio": 2.2945,
+      "mean": 0.5646,
+      "scale": 0.3973
+    },
+    {
+      "name": "entity_pairs",
+      "label": "Colour + Item Pairs",
+      "desc": "Soft match of extracted (colour, item/clothing) pairs.",
+      "coef": 0.6435,
+      "odds_ratio": 1.9031,
+      "mean": 0.3428,
+      "scale": 0.3366
+    },
+    {
+      "name": "gender_conflict",
+      "label": "Gender Conflict",
+      "desc": "1 if both person reports specify conflicting genders.",
+      "coef": -0.3528,
+      "odds_ratio": 0.7027,
+      "mean": 0.1339,
+      "scale": 0.3406
+    },
+    {
+      "name": "text_char",
+      "label": "Typo-Tolerant Text (Char n-gram)",
+      "desc": "Character 3-5 gram cosine similarity for spelling variations.",
+      "coef": 0.2191,
+      "odds_ratio": 1.245,
+      "mean": 0.1736,
+      "scale": 0.1338
+    },
+    {
+      "name": "color_conflict",
+      "label": "Colour Conflict",
+      "desc": "1 if both reports name colours with zero overlap.",
+      "coef": -0.1943,
+      "odds_ratio": 0.8234,
+      "mean": 0.5884,
+      "scale": 0.4921
+    },
+    {
+      "name": "text_canon",
+      "label": "Normalized Text (TF-IDF)",
+      "desc": "Word similarity after synonym / Roman-Urdu / Urdu normalization.",
+      "coef": -0.1567,
+      "odds_ratio": 0.855,
+      "mean": 0.2755,
+      "scale": 0.2191
+    }
+  ],
+  "dataset": {
+    "synthetic_positives": 320,
+    "synthetic_negatives": 1280,
+    "feedback_positives": 0,
+    "feedback_negatives": 0,
+    "total_pairs": 1600,
+    "train_pairs": 1120,
+    "test_pairs": 480,
+    "train_queries": 224,
+    "test_queries": 96,
+    "include_feedback": false
+  },
+  "test_metrics": {
+    "accuracy": 0.9812,
+    "precision": 0.9143,
+    "recall": 1.0,
+    "f1": 0.9552,
+    "roc_auc": 0.9967,
+    "log_loss": 0.0667,
+    "confusion_matrix": {
+      "tn": 375,
+      "fp": 9,
+      "fn": 0,
+      "tp": 96
+    }
+  },
+  "test_ranking": {
+    "all": {
+      "queries": 96,
+      "Hit@1": 0.8125,
+      "Hit@3": 0.9792,
+      "Hit@5": 0.9896,
+      "Hit@10": 1.0,
+      "MRR": 0.8997,
+      "MeanRank": 1.27
+    },
+    "item": {
+      "queries": 64,
+      "Hit@1": 0.8281,
+      "Hit@3": 0.9844,
+      "Hit@5": 0.9844,
+      "Hit@10": 1.0,
+      "MRR": 0.9082,
+      "MeanRank": 1.27
+    },
+    "person": {
+      "queries": 32,
+      "Hit@1": 0.7812,
+      "Hit@3": 0.9688,
+      "Hit@5": 1.0,
+      "Hit@10": 1.0,
+      "MRR": 0.8828,
+      "MeanRank": 1.28
+    }
+  },
+  "roc_curve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0,
+      "threshold": 1.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.0104,
+      "threshold": 1.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.5417,
+      "threshold": 0.993
+    },
+    {
+      "fpr": 0.0026,
+      "tpr": 0.5417,
+      "threshold": 0.992
+    },
+    {
+      "fpr": 0.0026,
+      "tpr": 0.6354,
+      "threshold": 0.987
+    },
+    {
+      "fpr": 0.0052,
+      "tpr": 0.6354,
+      "threshold": 0.987
+    },
+    {
+      "fpr": 0.0052,
+      "tpr": 0.8438,
+      "threshold": 0.956
+    },
+    {
+      "fpr": 0.0078,
+      "tpr": 0.8438,
+      "threshold": 0.947
+    },
+    {
+      "fpr": 0.0078,
+      "tpr": 0.8958,
+      "threshold": 0.938
+    },
+    {
+      "fpr": 0.013,
+      "tpr": 0.8958,
+      "threshold": 0.935
+    },
+    {
+      "fpr": 0.013,
+      "tpr": 0.9167,
+      "threshold": 0.93
+    },
+    {
+      "fpr": 0.0156,
+      "tpr": 0.9167,
+      "threshold": 0.915
+    },
+    {
+      "fpr": 0.0156,
+      "tpr": 0.9896,
+      "threshold": 0.853
+    },
+    {
+      "fpr": 0.0182,
+      "tpr": 0.9896,
+      "threshold": 0.8
+    },
+    {
+      "fpr": 0.0182,
+      "tpr": 1.0,
+      "threshold": 0.762
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0,
+      "threshold": 0.0
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.2,
+      "accuracy": 0.9646,
+      "precision": 0.8496,
+      "recall": 1.0,
+      "f1": 0.9187,
+      "tp": 96,
+      "fp": 17,
+      "fn": 0,
+      "tn": 367
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.9667,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "f1": 0.9231,
+      "tp": 96,
+      "fp": 16,
+      "fn": 0,
+      "tn": 368
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.9667,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "f1": 0.9231,
+      "tp": 96,
+      "fp": 16,
+      "fn": 0,
+      "tn": 368
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.9729,
+      "precision": 0.8807,
+      "recall": 1.0,
+      "f1": 0.9366,
+      "tp": 96,
+      "fp": 13,
+      "fn": 0,
+      "tn": 371
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.9771,
+      "precision": 0.8972,
+      "recall": 1.0,
+      "f1": 0.9458,
+      "tp": 96,
+      "fp": 11,
+      "fn": 0,
+      "tn": 373
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.9812,
+      "precision": 0.9143,
+      "recall": 1.0,
+      "f1": 0.9552,
+      "tp": 96,
+      "fp": 9,
+      "fn": 0,
+      "tn": 375
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9812,
+      "precision": 0.9143,
+      "recall": 1.0,
+      "f1": 0.9552,
+      "tp": 96,
+      "fp": 9,
+      "fn": 0,
+      "tn": 375
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.9812,
+      "precision": 0.9143,
+      "recall": 1.0,
+      "f1": 0.9552,
+      "tp": 96,
+      "fp": 9,
+      "fn": 0,
+      "tn": 375
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.9833,
+      "precision": 0.9231,
+      "recall": 1.0,
+      "f1": 0.96,
+      "tp": 96,
+      "fp": 8,
+      "fn": 0,
+      "tn": 376
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.9833,
+      "precision": 0.9231,
+      "recall": 1.0,
+      "f1": 0.96,
+      "tp": 96,
+      "fp": 8,
+      "fn": 0,
+      "tn": 376
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.9854,
+      "precision": 0.932,
+      "recall": 1.0,
+      "f1": 0.9648,
+      "tp": 96,
+      "fp": 7,
+      "fn": 0,
+      "tn": 377
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.9854,
+      "precision": 0.932,
+      "recall": 1.0,
+      "f1": 0.9648,
+      "tp": 96,
+      "fp": 7,
+      "fn": 0,
+      "tn": 377
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.9854,
+      "precision": 0.9406,
+      "recall": 0.9896,
+      "f1": 0.9645,
+      "tp": 95,
+      "fp": 6,
+      "fn": 1,
+      "tn": 378
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.9854,
+      "precision": 0.9406,
+      "recall": 0.9896,
+      "f1": 0.9645,
+      "tp": 95,
+      "fp": 6,
+      "fn": 1,
+      "tn": 378
+    }
+  ]
+}
