@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iris Species Predictor</title>
+  <style>
+    :root {
+      --ink: #1f1b3a;
+      --muted: #6b6785;
+      --card: rgba(255,255,255,.82);
+      --line: rgba(80,60,160,.14);
+      --accent: #6c4ee0;
+      --accent2: #b04ee0;
+      --bad: #d6336c;
+      --setosa: #2fb7a3;
+      --versicolor: #6c4ee0;
+      --virginica: #e0558f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, #d9ccff 0%, transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, #ffd3ea 0%, transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, #c9f1ea 0%, transparent 55%),
+        #f6f3ff;
+      display: flex; justify-content: center; padding: 2.5rem 1rem 3rem;
+    }
+    .wrap { width: 100%; max-width: 680px; }
+
+    header { text-align: center; margin-bottom: 1.6rem; }
+    .logo { width: 64px; height: 64px; margin: 0 auto .6rem; display: block; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; letter-spacing: -.5px; }
+    h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { margin: .5rem auto 0; max-width: 480px; color: var(--muted); line-height: 1.5; }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 20px;
+      padding: 1.6rem; box-shadow: 0 18px 50px -20px rgba(80,50,180,.35);
+    }
+    .alert {
+      background: #fff0f5; border: 1px solid #f7b9cf; color: var(--bad);
+      padding: .7rem 1rem; border-radius: 12px; margin-bottom: 1.2rem; font-weight: 600; font-size: .95rem;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+
+    label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .35rem; }
+    .inputbox { position: relative; }
+    input {
+      width: 100%; padding: .75rem 3rem .75rem .9rem; font-size: 1.05rem; color: var(--ink);
+      background: #fff; border: 1.5px solid var(--line); border-radius: 12px; outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(108,78,224,.15); }
+    input.bad { border-color: var(--bad); box-shadow: 0 0 0 4px rgba(214,51,108,.12); background: #fffafc; }
+    .unit { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
+    .hint { display: block; margin-top: .3rem; font-size: .78rem; color: var(--muted); }
+    .error { margin-top: .3rem; color: var(--bad); font-size: .85rem; font-weight: 600; }
+
+    button {
+      width: 100%; margin-top: 1.5rem; padding: .9rem; font-size: 1.05rem; font-weight: 700; color: #fff; cursor: pointer;
+      border: 0; border-radius: 14px; letter-spacing: .3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 24px -10px rgba(108,78,224,.8);
+      transition: transform .12s, box-shadow .12s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(108,78,224,.9); }
+    button:active { transform: translateY(0); }
+
+    .result { margin-top: 1.4rem; animation: rise .45s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .eyebrow { text-transform: uppercase; letter-spacing: 1.5px; font-size: .72rem; color: var(--muted); font-weight: 700; }
+    .species {
+      display: inline-block; margin: .35rem 0 1rem; padding: .35rem 1.1rem; border-radius: 999px; color: #fff;
+      font-family: Georgia, serif; font-size: 1.9rem; text-transform: capitalize;
+      background: var(--accent);
+    }
+    .species.setosa { background: linear-gradient(90deg, #2fb7a3, #4fd3b0); }
+    .species.versicolor { background: linear-gradient(90deg, #6c4ee0, #8f74f5); }
+    .species.virginica { background: linear-gradient(90deg, #e0558f, #f07aa9); }
+
+    .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1rem; }
+    @media (max-width: 520px) { .chips { grid-template-columns: 1fr 1fr; } }
+    .chip { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .6rem .7rem; text-align: center; }
+    .chip b { display: block; font-size: 1.15rem; }
+    .chip small { color: var(--muted); font-size: .72rem; }
+    .meta { font-size: .9rem; color: var(--ink); line-height: 1.6; }
+    .meta .hint { font-size: .8rem; }
+
+    .limit {
+      margin-top: 1.1rem; padding: .85rem 1rem; border-radius: 14px; font-size: .86rem; line-height: 1.5;
+      background: #fff8e6; border: 1px solid #f1d88a; color: #6b5300;
+    }
+    footer { text-align: center; margin-top: 1.4rem; font-size: .78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c4ee0"/><stop offset="1" stop-color="#e0558f"/></linearGradient></defs>
+        <g fill="url(#g)" opacity=".92">
+          <ellipse cx="32" cy="16" rx="8" ry="14"/>
+          <ellipse cx="32" cy="16" rx="8" ry="14" transform="rotate(72 32 32)"/>
+          <ellipse cx="32" cy="16" rx="8" ry="14" transform="rotate(144 32 32)"/>
+          <ellipse cx="32" cy="16" rx="8" ry="14" transform="rotate(216 32 32)"/>
+          <ellipse cx="32" cy="16" rx="8" ry="14" transform="rotate(288 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="6" fill="#ffd966"/>
+      </svg>
+      <h1>Iris <span>Species Predictor</span></h1>
+      <p class="sub">Enter the four measurements of an iris flower and the model will predict whether it is setosa, versicolor or virginica.</p>
+    </header>
+
+    <main class="card">
+      {% if errors %}
+        <div class="alert">Please correct the highlighted fields. No prediction was made.</div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        <div class="grid">
+          {% for f in fields %}
+          <div>
+            <label for="{{ f.id }}">{{ f.label }}</label>
+            <div class="inputbox">
+              <input type="text" inputmode="decimal" id="{{ f.id }}" name="{{ f.id }}" placeholder="e.g. {{ ((f.min + f.max) / 2) | round(1) }}"
+                     value="{{ form.get(f.id, '') }}" class="{{ 'bad' if f.id in errors }}">
+              <span class="unit">cm</span>
+            </div>
+            <span class="hint">Accepted range: {{ f.min }} – {{ f.max }} cm</span>
+            {% if f.id in errors %}<div class="error">{{ errors[f.id] }}</div>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <button type="submit">Predict species</button>
+      </form>
+
+      {% if result %}
+      <section class="result">
+        <div class="eyebrow">Predicted species</div>
+        <h2 class="species {{ result.species }}" style="margin-top:.35rem;font-weight:normal">{{ result.species }}</h2>
+
+        <div class="chips">
+          {% for label, val in result.submitted %}
+          <div class="chip"><b>{{ val }} cm</b><small>{{ label }}</small></div>
+          {% endfor %}
+        </div>
+
+        <div class="meta">
+          <strong>Model:</strong> {{ model_name }}
+          <span class="hint">Overall performance on held-out data: {{ test_acc }}% accuracy. This is not a guarantee for this single flower.</span>
+        </div>
+        <div class="limit"><strong>Limitation:</strong> {{ limitation }}</div>
+      </section>
+      {% endif %}
+    </main>
+
+    <footer>CS-344L Artificial Intelligence Lab · Lab 13 · Iris dataset (Fisher, 1936)</footer>
+  </div>
+</body>
+</html>
